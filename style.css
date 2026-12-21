@@ -552,3 +552,15 @@ body {
     font-size: clamp(0.74rem, 1.5vw, 0.86rem);
   }
 }
+/* Khóa cứng không cho kéo/cuộn trong khung câu hỏi & đáp án trên iPhone */
+.quiz-screen,
+.quiz-screen .question-panel,
+.quiz-screen .answers,
+.quiz-screen .answer-btn,
+.quiz-screen .quiz-controls,
+.quiz-screen .control-btn {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-overflow-scrolling: auto;
+}

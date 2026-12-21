@@ -631,3 +631,13 @@ function exitGame() {
     lastTouchEnd = now;
   }, { passive: false });
 })();
+(function lockQuizDrag() {
+  document.addEventListener('touchmove', (e) => {
+    const target = e.target;
+    if (!target || typeof target.closest !== 'function') return;
+    if (target.closest('.review')) return;
+    if (target.closest('#quiz, .question-panel, .answers, .quiz-controls')) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+})();
