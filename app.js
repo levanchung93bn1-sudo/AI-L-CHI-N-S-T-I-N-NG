@@ -9,8 +9,8 @@ const SHUFFLE_QUESTIONS = true; // Xáo trộn thứ tự 10 câu mỗi lượt 
 const SHUFFLE_OPTIONS = true;   // Xáo trộn vị trí A/B/C/D và cập nhật lại đáp án đúng
 
 // Cân bằng âm lượng (0.0 - 1.0)
-const BGM_VOLUME = 0.08;        // Nhạc nền 1.mp3 nhỏ nhẹ, không lấn câu hỏi
-const BGM_DUCK_VOLUME = 0.03;   // Tự hạ nhạc nền khi phát tiếng đồng hồ / hoàn thành
+const BGM_VOLUME = 0.04;        // Nhạc nền 1.mp3 nhỏ nhẹ, không lấn câu hỏi
+const BGM_DUCK_VOLUME = 0.02;   // Tự hạ nhạc nền khi phát tiếng đồng hồ / hoàn thành
 const TIMER_VOLUME = 0.85;      // Âm thanh đồng hồ 2.mp3 rõ nét
 const COMPLETE_VOLUME = 0.95;   // Âm thanh hoàn thành 3.mp3 nổi bật sau câu 10
 
