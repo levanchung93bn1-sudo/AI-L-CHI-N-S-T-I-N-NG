@@ -753,7 +753,7 @@ body {
   font-size: clamp(0.76rem, 2.55vw, 0.98rem);
   line-height: 1.22;
   white-space: normal;
-  overflow: hidden;
+  overflow-y: auto;
   overflow-wrap: anywhere;
   word-break: break-word;
 }
@@ -849,5 +849,37 @@ body {
     min-height: 34px;
     padding: 6px;
     font-size: clamp(0.7rem, 1.6vw, 0.84rem);
+  }
+}
+/* Câu 10: thu gọn và xếp ĐÁP ÁN + HOÀN THÀNH NỘI DUNG trên 1 hàng */
+.quiz-screen .quiz-controls:has(.complete-control:not(.hidden)) {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.quiz-screen .quiz-controls .control-btn:not(.hidden) {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 34px;
+  padding: 6px 8px;
+  font-size: clamp(0.68rem, 2vw, 0.84rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quiz-screen .complete-control {
+  grid-column: auto;
+  flex: 1.45 1 0;
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .quiz-screen .quiz-controls .control-btn:not(.hidden) {
+    min-height: 32px;
+    padding: 5px 8px;
+    font-size: clamp(0.66rem, 1.5vw, 0.8rem);
   }
 }
