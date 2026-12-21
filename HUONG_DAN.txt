@@ -1,0 +1,21 @@
+CAP NHAT TRO CHOI - PHIEN BAN CO HIEU UNG VA BANG THANH TICH
+
+1. Giai nen goi ZIP vao mot thu muc.
+2. Giu cac tep index.html, style.css, app.js, huy-hieu-quan-doi-nhan-dan-viet-nam.webp.
+3. Chep tep questions.js cua bo du lieu cau hoi vao cung thu muc voi index.html.
+4. Mo index.html bang trinh duyet hien dai. Moi bo de can co dung 10 cau; moi cau gom question, options A/B/C/D va answer.
+
+CAC TINH NANG MOI
+- Hieu ung sang va am thanh khi chon, tra loi dung/sai va chuyen cau.
+- Dap an dung hien mau xanh; dap an sai hien mau do.
+- Dong ho dem nguoc 30 giay moi cau. Het gio se tu dong hien dap an dung va ghi nhan cau chua tra loi.
+- Hieu ung mo cau hoi va chuyen cau.
+- Bang thanh tich luu 10 ket qua tot nhat bang localStorage tren thiet bi/trinh duyet hien tai.
+- Nut toan man hinh: hoat dong tren trinh duyet ho tro Fullscreen API.
+- Nhac nen nghi le nguyen ban duoc tao bang Web Audio; bam nut loa de bat/tat ca am thanh.
+
+LUU Y IPHONE
+Safari tren iPhone khong cho phep trang web bat fullscreen thong thuong bang Fullscreen API. De co giao dien gan nhu ung dung toan man hinh: mo trang trong Safari > Chia se > Them vao man hinh chinh > mo tu bieu tuong vua tao. Nhac va am thanh chi bat dau sau thao tac cham/nhan cua nguoi dung.
+
+LUU Y DU LIEU
+Bang thanh tich duoc luu tren thiet bi va trinh duyet dang dung, khong tu dong dong bo giua cac may. Neu xoa du lieu trang web/trinh duyet thi bang thanh tich co the mat.

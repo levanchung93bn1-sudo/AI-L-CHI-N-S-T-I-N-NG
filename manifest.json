@@ -1,0 +1,19 @@
+{
+  "name": "Ai là chiến sĩ tài năng",
+  "short_name": "Chiến Sĩ Tài Năng",
+  "description": "Ứng dụng trắc nghiệm Ai là chiến sĩ tài năng với âm thanh nghi lễ và bảng thành tích.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15281c",
+  "theme_color": "#9e1c16",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

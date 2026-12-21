@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#9e1c16">
+  <title>Ai là chiến sĩ tài năng</title>
+
+  <!-- Icon ứng dụng hình cờ đỏ sao vàng -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23da251d'/%3E%3Cpolygon fill='%23ffcd00' points='32,11 38.2,23.8 52.2,25.8 42.1,35.6 44.5,49.6 32,43 19.5,49.6 21.9,35.6 11.8,25.8 25.8,23.8'/%3E%3C/svg%3E"
+  >
+  <link
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23da251d'/%3E%3Cpolygon fill='%23ffcd00' points='90,30 107.4,65.8 146.9,71.5 118.4,99.3 125.1,138.7 90,120.1 54.9,138.7 61.6,99.3 33.1,71.5 72.6,65.8'/%3E%3C/svg%3E"
+  >
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-512.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chiến Sĩ Tài Năng">
+</head>
+<script>
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+<body>
+  <!-- Lớp ánh sáng lấp lánh rực rỡ phủ nền -->
+  <div class="sparkle-layer" aria-hidden="true">
+    <span class="sparkle-beam"></span>
+    <span class="sparkle-dot" style="--x:12%;--y:18%;--s:1.35;--d:0s;"></span>
+    <span class="sparkle-dot" style="--x:86%;--y:16%;--s:1.6;--d:0.55s;"></span>
+    <span class="sparkle-dot" style="--x:22%;--y:76%;--s:1.25;--d:1.1s;"></span>
+    <span class="sparkle-dot" style="--x:78%;--y:72%;--s:1.55;--d:0.35s;"></span>
+    <span class="sparkle-dot" style="--x:50%;--y:28%;--s:1.75;--d:0.9s;"></span>
+    <span class="sparkle-dot" style="--x:64%;--y:84%;--s:1.2;--d:1.45s;"></span>
+  </div>
+
+  <!-- Lớp hiệu ứng chiến thắng khi đạt điểm cao -->
+  <div id="victoryFx" class="victory-fx hidden" aria-hidden="true"></div>
+
+  <div class="utility-bar">
+    <button id="soundBtn" class="utility-btn" type="button" onclick="toggleSound()" aria-label="Bật hoặc tắt âm thanh" title="Bật/tắt âm thanh">🔊</button>
+    <button id="fullscreenBtn" class="utility-btn" type="button" onclick="toggleFullscreen()" aria-label="Toàn màn hình" title="Toàn màn hình">⛶</button>
+  </div>
+
+  <main class="app">
+    <header id="welcomeHeader" class="welcome-header">
+      <img class="military-badge sparkle-badge" src="huy-hieu-quan-doi-nhan-dan-viet-nam.webp"
+           alt="Huy hiệu Quân đội nhân dân Việt Nam">
+      <div class="unit-name">QUÂN ĐỘI NHÂN DÂN VIỆT NAM</div>
+      <img class="military-badge sparkle-badge" src="huy-hieu-quan-doi-nhan-dan-viet-nam.webp"
+           alt="Huy hiệu Quân đội nhân dân Việt Nam">
+    </header>
+
+    <section id="welcome" class="screen welcome-screen gleam-panel">
+      <h1>AI LÀ CHIẾN SĨ TÀI NĂNG</h1>
+      <h2>Xin chào đồng chí!</h2>
+      <p>Đồng chí đã sẵn sàng với phần thử thách của mình chưa?</p>
+      <button class="main-btn welcome-action" onclick="showSets()">SẴN SÀNG</button>
+      <button class="exit-btn welcome-action" onclick="exitGame()">THOÁT</button>
+    </section>
+
+    <section id="sets" class="screen gleam-panel hidden">
+      <h2>LỰA CHỌN BỘ CÂU HỎI</h2>
+      <div id="setList" class="set-list"></div>
+      <button class="secondary-btn leaderboard-open" onclick="showLeaderboard()">🏆 BẢNG THÀNH TÍCH</button>
+      <button class="back-btn" type="button" onclick="showScreen('welcome')">
+        <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>QUAY LẠI</span>
+      </button>
+    </section>
+
+    <section id="quiz" class="screen quiz-screen gleam-panel hidden">
+      <div class="timer-row" aria-live="off">
+        <span class="timer-icon" aria-hidden="true">◷</span><span class="timer-label">THỜI GIAN</span>
+        <strong id="timerValue">30</strong><span class="timer-unit">giây</span>
+        <div class="timer-track"><div id="timerBar" class="timer-bar"></div></div>
+      </div>
+      <div class="question-panel">
+        <h2 id="questionNumber"></h2>
+        <p id="questionText" class="question-text"></p>
+        <div id="answers" class="answers"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="quiz-controls">
+        <button id="stopBtn" class="control-btn stop-control" onclick="stopGame()">DỪNG CUỘC CHƠI</button>
+        <button id="answerBtn" class="control-btn answer-control" onclick="checkAnswer()">ĐÁP ÁN</button>
+        <button id="nextBtn" class="control-btn next-control" onclick="nextQuestion()">CÂU TIẾP THEO</button>
+        <button id="completeBtn" class="control-btn complete-control hidden" onclick="completeContent()">HOÀN THÀNH NỘI DUNG</button>
+      </div>
+    </section>
+
+    <section id="result" class="screen result-screen gleam-panel hidden">
+      <div id="victoryBanner" class="victory-banner hidden">★ VINH DANH CHIẾN SĨ XUẤT SẮC ★</div>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <h1 id="scoreValue" class="score-value"></h1>
+      <button class="main-btn result-action" onclick="showReview()">XEM KẾT QUẢ PHẦN THI</button>
+      <div id="review" class="review hidden"></div>
+      <div class="result-actions">
+        <button class="main-btn" onclick="nextPart()">PHẦN THI TIẾP THEO</button>
+        <button class="exit-btn" onclick="exitGame()">THOÁT</button>
+      </div>
+    </section>
+
+    <section id="leaderboard" class="screen gleam-panel hidden">
+      <h2>🏆 BẢNG THÀNH TÍCH</h2>
+      <p class="leaderboard-caption">10 kết quả tốt nhất được lưu trên thiết bị này.</p>
+      <div id="leaderboardList" class="leaderboard-list"></div>
+      <div class="leaderboard-actions">
+        <button class="back-btn" type="button" onclick="showSets()">
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+          <span>QUAY LẠI</span>
+        </button>
+        <button class="clear-records-btn" onclick="clearLeaderboard()">XÓA LỊCH SỬ</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+<link rel="apple-touch-icon" sizes="180x180" href="icon-512.png">
+<link rel="icon" type="image/png" href="icon-512.png">
