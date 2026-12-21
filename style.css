@@ -564,3 +564,290 @@ body {
   touch-action: none;
   -webkit-overflow-scrolling: auto;
 }
+/* =========================================================
+   V6: Cố định màn chào + màn câu hỏi vừa khung iPhone, không mất chữ
+   ========================================================= */
+
+html,
+body {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding:
+    max(8px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right))
+    max(10px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+
+.utility-bar {
+  top: max(6px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  z-index: 30;
+}
+
+.app {
+  width: 100%;
+  max-width: min(760px, 100%);
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+/* 1. Cố định giao diện đầu tiên (Header + Màn hình chào) */
+#welcomeHeader {
+  flex: 0 0 auto;
+  margin: 0 auto;
+  gap: 8px;
+  align-items: center;
+}
+
+#welcomeHeader .military-badge {
+  width: clamp(34px, 8vw, 52px);
+  height: clamp(34px, 8vw, 52px);
+  flex: 0 0 auto;
+}
+
+#welcomeHeader .unit-name {
+  font-size: clamp(0.78rem, 2.8vw, 1.05rem);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.welcome-screen {
+  flex: 0 1 auto;
+  width: 100%;
+  max-height: calc(100% - 64px);
+  padding: clamp(14px, 3.2vw, 26px) clamp(14px, 3.6vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1.8vh, 14px);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.welcome-screen h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 5.2vw, 2rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.welcome-screen h2 {
+  margin: 0;
+  font-size: clamp(0.98rem, 3.6vw, 1.3rem);
+  line-height: 1.2;
+}
+
+.welcome-screen p {
+  margin: 0;
+  font-size: clamp(0.84rem, 3vw, 1.05rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.welcome-screen .welcome-action {
+  width: min(100%, 340px);
+  padding: clamp(10px, 2vh, 14px) 16px;
+  font-size: clamp(0.9rem, 3.2vw, 1.05rem);
+  line-height: 1.15;
+}
+
+/* 2. Cố định màn hình câu hỏi: không cuộn, không mất câu hỏi/đáp án */
+.quiz-screen {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  min-height: 0;
+  padding: clamp(10px, 2vw, 16px) clamp(10px, 2.4vw, 18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(6px, 1.2vh, 10px);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  box-sizing: border-box;
+}
+
+.quiz-screen .timer-row {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  font-size: clamp(0.76rem, 2.4vw, 0.92rem);
+  line-height: 1.1;
+}
+
+.quiz-screen .timer-track {
+  flex: 1 1 auto;
+  min-width: 56px;
+  height: 8px;
+}
+
+.quiz-screen .question-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(5px, 1vh, 9px);
+  overflow: hidden;
+  touch-action: none;
+}
+
+.quiz-screen #questionNumber {
+  flex: 0 0 auto;
+  margin: 0;
+  font-size: clamp(0.82rem, 2.7vw, 1.02rem);
+  line-height: 1.15;
+}
+
+.quiz-screen .question-text {
+  flex: 0 1 auto;
+  margin: 0;
+  font-size: clamp(0.84rem, 2.85vw, 1.08rem);
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quiz-screen .answers {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 0.9vh, 8px);
+  overflow: hidden;
+}
+
+.quiz-screen .answer-btn {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  padding: clamp(6px, 1.1vh, 10px) 10px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  font-size: clamp(0.76rem, 2.55vw, 0.98rem);
+  line-height: 1.22;
+  white-space: normal;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.quiz-screen .feedback {
+  flex: 0 0 auto;
+  min-height: 1.15em;
+  margin: 0;
+  font-size: clamp(0.76rem, 2.4vw, 0.94rem);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quiz-screen .quiz-controls {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding-top: 2px;
+  overflow: hidden;
+}
+
+.quiz-screen .control-btn {
+  min-width: 0;
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(0.68rem, 2.1vw, 0.88rem);
+  line-height: 1.15;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.quiz-screen .complete-control {
+  grid-column: 1 / -1;
+}
+
+/* Chế độ xoay ngang trên iPhone */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    gap: 4px;
+    padding:
+      max(6px, env(safe-area-inset-top))
+      max(12px, env(safe-area-inset-right))
+      max(6px, env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .app {
+    max-width: min(980px, 100%);
+    gap: 4px;
+  }
+
+  #welcomeHeader .military-badge {
+    width: 30px;
+    height: 30px;
+  }
+
+  .welcome-screen {
+    max-height: calc(100% - 42px);
+    padding: 10px 16px;
+    gap: 6px;
+  }
+
+  .quiz-screen {
+    padding: 8px 12px;
+    gap: 5px;
+  }
+
+  .quiz-screen .question-text {
+    font-size: clamp(0.8rem, 1.9vw, 0.98rem);
+    line-height: 1.22;
+  }
+
+  .quiz-screen .answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .quiz-screen .answer-btn {
+    padding: 6px 10px;
+    font-size: clamp(0.74rem, 1.7vw, 0.9rem);
+  }
+
+  .quiz-screen .control-btn {
+    min-height: 34px;
+    padding: 6px;
+    font-size: clamp(0.7rem, 1.6vw, 0.84rem);
+  }
+}
